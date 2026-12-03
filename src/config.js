@@ -1,7 +1,7 @@
 export const company = {
   name: 'Mechi Civil Engineering Laboratory Pvt. Ltd.',
-  address: '[Add office address]',
-  phone: '[Add phone number]',
-  // Quote requests cannot be sent until a real email is set here.
-  email: '',
+  address: 'Birtamod, Jhapa, Koshi Province',
+  phone: '9852612345',
+  // Shown on the site, and quote requests are addressed here.
+  email: 'sirjeetdahal91@gmail.com',
 }

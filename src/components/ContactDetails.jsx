@@ -1,11 +1,11 @@
-import { company } from '../config.js'
+import { company } from "../config.js";
 
 export default function ContactDetails({ className }) {
   const items = [
-    ['Address', company.address],
-    ['Phone', company.phone],
-    ['Email', company.email || '[Add email address]'],
-  ]
+    ["Address", company.address],
+    ["Phone", company.phone],
+    ["Email", company.email],
+  ];
   return (
     <dl className={className}>
       {items.map(([label, value]) => (
@@ -15,5 +15,5 @@ export default function ContactDetails({ className }) {
         </div>
       ))}
     </dl>
-  )
+  );
 }
