@@ -34,7 +34,7 @@ export default function Hero() {
       </AnimatePresence>
       <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/55 to-deep/35" />
 
-      <div className="wrap relative pb-10">
+      <div className="wrap relative pb-24 sm:pb-10">
         <AnimatePresence mode="wait">
           <motion.div key={slide.id} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.35 }}>
             <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-sun">

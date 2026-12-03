@@ -3,10 +3,12 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { tests, categories } from '../data/tests.js'
 import Reveal from './Reveal.jsx'
+import useIsPhone from '../hooks/useIsPhone.js'
 
 export default function Services({ onQuote }) {
   const [filter, setFilter] = useState('All')
   const track = useRef(null)
+  const isPhone = useIsPhone()
 
   const choose = (category) => {
     setFilter(category)
@@ -30,11 +32,11 @@ export default function Services({ onQuote }) {
         </div>
       </Reveal>
 
-      <motion.div ref={track} layout layoutScroll className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
+      <motion.div ref={track} layout layoutScroll className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden pb-4 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {visible.map((t, i) => (
             <motion.article key={t.id} layout
-              initial={{ opacity: 0, y: 50 }}
+              initial={{ opacity: 0, y: isPhone ? 0 : 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9 }}
               viewport={{ once: true, amount: 0.05 }}

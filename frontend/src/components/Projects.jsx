@@ -73,9 +73,9 @@ export default function Projects() {
         <div ref={track} onScroll={updateEdges}
           onMouseEnter={() => setBusy(true)} onMouseLeave={() => setBusy(false)}
           onTouchStart={() => setBusy(true)} onTouchEnd={() => setBusy(false)} onTouchCancel={() => setBusy(false)}
-          onFocus={() => setBusy(true)} onBlur={() => setBusy(false)} tabIndex={0} role="region" aria-label="Project list" className="flex snap-x snap-mandatory gap-7 overflow-x-auto pt-3 pb-6 [scrollbar-width:none]">
+          onFocus={() => setBusy(true)} onBlur={() => setBusy(false)} tabIndex={0} role="region" aria-label="Project list" className="flex snap-x snap-mandatory gap-7 overflow-x-auto overflow-y-hidden pt-3 pb-6 [scrollbar-width:none]">
           {projects.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 2) * 0.15} className="shrink-0 basis-full snap-start md:basis-[calc(50%-0.875rem)]">
+            <Reveal key={p.id} y={0} delay={(i % 2) * 0.15} className="shrink-0 basis-full snap-start md:basis-[calc(50%-0.875rem)]">
               <motion.article whileHover={{ y: -8 }} className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-lg shadow-deep/5">
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <img src={`/images/${p.id}.jpg`} alt={p.alt} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />

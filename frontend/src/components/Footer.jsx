@@ -3,7 +3,7 @@ import { credits } from '../data/credits.js'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line py-8 text-sm text-muted">
+    <footer className="border-t border-line pt-8 pb-24 text-sm text-muted sm:pb-8">
       <div className="wrap">
         <p>&copy; {new Date().getFullYear()} {company.name}</p>
         <details className="mt-3">
