@@ -11,11 +11,6 @@
   --color-soft: #eceee4;
   --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
   --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
-  --animate-marquee: marquee 40s linear infinite;
-
-  @keyframes marquee {
-    to { transform: translateX(-50%); }
-  }
 }
 
 @layer base {

@@ -1,5 +1,4 @@
 import Hero from '../components/Hero.jsx'
-import Marquee from '../components/Marquee.jsx'
 import Services from '../components/Services.jsx'
 import Process from '../components/Process.jsx'
 import Projects from '../components/Projects.jsx'
@@ -10,7 +9,6 @@ export default function Home({ onQuote }) {
   return (
     <>
       <Hero />
-      <Marquee />
       <Services onQuote={onQuote} />
       <Projects />
       <Process />
