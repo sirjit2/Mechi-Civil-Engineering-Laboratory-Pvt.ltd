@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { company } from '../config.js'
 import { tests } from '../data/tests.js'
 import Reveal from './Reveal.jsx'
+import ContactDetails from './ContactDetails.jsx'
 
 const fields = [
   { name: 'name', label: 'Full name', required: true, autoComplete: 'name' },
@@ -39,18 +40,10 @@ export default function QuoteForm({ selected, setSelected }) {
   }
 
   return (
-    <section id="quote" className="wrap grid gap-8 border-t border-line py-20 md:grid-cols-[1fr_1.6fr] md:gap-14 md:py-28">
+    <section id="quote" className="wrap grid gap-8 py-16 md:grid-cols-[1fr_1.6fr] md:gap-14 md:py-28">
       <Reveal>
-        <h2 className="mb-5 text-4xl font-bold md:text-5xl">Request a quote</h2>
-        <p>Choose your tests and share a few project details.</p>
-        <dl className="mt-7 space-y-3.5">
-          {[['Address', company.address], ['Phone', company.phone], ['Email', company.email || '[Add email address]']].map(([k, v]) => (
-            <div key={k}>
-              <dt className="font-semibold">{k}</dt>
-              <dd className="text-muted">{v}</dd>
-            </div>
-          ))}
-        </dl>
+        <h2 className="mb-5 text-3xl font-bold">Contact details</h2>
+        <ContactDetails className="space-y-3.5" />
       </Reveal>
       <Reveal delay={0.15}>
       <form onSubmit={handleSubmit} className="grid gap-5 rounded-3xl border border-line bg-white p-7 shadow-xl shadow-deep/5">

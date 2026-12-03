@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { Link } from 'react-router-dom'
 import { slides } from '../data/tests.js'
 
 const DURATION = 6000
@@ -60,8 +61,8 @@ export default function Hero() {
           Mechi Civil Engineering Laboratory Pvt. Ltd. tests soil, aggregate, concrete, steel and brick.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#quote" className="btn">Request a Quote</a>
-          <a href="#tests" className="btn border border-white/50 bg-white/10 text-white backdrop-blur">View Tests</a>
+          <Link to="/quote" className="btn">Request a Quote</Link>
+          <a href="#tests" className="btn border border-white/50 bg-white/10 text-white backdrop-blur">Our Services</a>
         </div>
 
         <div className="mt-14 flex items-end gap-3">
