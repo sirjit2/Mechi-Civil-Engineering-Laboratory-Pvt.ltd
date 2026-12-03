@@ -1,0 +1,24 @@
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'motion/react'
+import Reveal from './Reveal.jsx'
+
+export default function About() {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], ['-12%', '12%'])
+
+  return (
+    <section id="about" ref={ref} className="wrap grid items-center gap-10 py-20 md:grid-cols-2 md:py-28">
+      <Reveal>
+        <h2 className="mb-6 text-4xl font-bold md:text-5xl">About the laboratory</h2>
+        <p className="text-xl leading-relaxed text-muted">
+          We support engineers, contractors, consultants and home builders with material testing
+          and site investigation for buildings, roads, bridges and other civil works.
+        </p>
+      </Reveal>
+      <div className="h-96 overflow-hidden rounded-3xl">
+        <motion.img src="/images/hero-sindhuli.jpg" alt="Sindhuli Highway winding through green hills" loading="lazy" style={{ y }} className="h-full w-full scale-125 object-cover" />
+      </div>
+    </section>
+  )
+}

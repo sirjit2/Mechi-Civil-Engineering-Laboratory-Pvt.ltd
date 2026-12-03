@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f8f6f0;
+  --color-ink: #10211b;
+  --color-muted: #58665f;
+  --color-line: #e2ded2;
+  --color-brand: #0f5c45;
+  --color-deep: #082a20;
+  --color-sun: #f2a93b;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-sun); outline-offset: 2px; }
+}
+
+@utility wrap {
+  width: min(1160px, 100% - 40px);
+  margin-inline: auto;
+}
+
+@utility btn {
+  @apply inline-block rounded-full bg-sun px-6 py-3 text-sm font-bold text-deep transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-sun/30;
+}
+
+@utility field {
+  @apply w-full rounded-xl border border-line bg-paper px-4 py-3 text-base font-normal transition focus:border-brand focus:bg-white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0s !important; }
+}
