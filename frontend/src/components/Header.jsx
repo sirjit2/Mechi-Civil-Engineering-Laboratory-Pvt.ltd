@@ -30,9 +30,13 @@ export default function Header() {
       <div className="wrap flex items-center justify-between gap-3 py-4">
         <Link to="/" onClick={close} className="flex shrink-0 items-center gap-2 leading-tight sm:gap-3">
           <img src="/images/logo.png" alt="Mechi Civil Engineering Laboratory Pvt. Ltd. logo" className="h-11 w-11 rounded-full ring-1 ring-white/60 sm:h-14 sm:w-14" />
-          <span className="hidden min-[400px]:block">
-            <b className="font-display block text-lg tracking-[0.18em] sm:text-xl">MECHI</b>
-            <span className="hidden text-[11px] opacity-80 sm:block">Civil Engineering Laboratory Pvt. Ltd.</span>
+          <span className="font-display text-sm font-bold leading-snug sm:hidden">
+            Mechi Civil Engineering
+            <span className="block">Laboratory Pvt. Ltd.</span>
+          </span>
+          <span className="hidden sm:block">
+            <b className="font-display block text-xl tracking-[0.18em]">MECHI</b>
+            <span className="block text-[11px] opacity-80">Civil Engineering Laboratory Pvt. Ltd.</span>
           </span>
         </Link>
         <div className="flex items-center gap-3 lg:gap-8">
@@ -42,8 +46,9 @@ export default function Header() {
                 {label}
               </Link>
             ))}
+            <Link to="/quote" onClick={close} className="btn text-center sm:hidden">Request a Quote</Link>
           </nav>
-          <Link to="/quote" onClick={close} className="btn shrink-0 whitespace-nowrap px-4 py-2.5">Request a Quote</Link>
+          <Link to="/quote" onClick={close} className="btn hidden shrink-0 whitespace-nowrap px-4 py-2.5 sm:inline-block">Request a Quote</Link>
           <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="rounded-full border border-current px-3 py-2 text-xs font-semibold lg:hidden">
             {open ? 'Close' : 'Menu'}
           </button>

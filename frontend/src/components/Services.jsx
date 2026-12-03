@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { tests, categories } from '../data/tests.js'
@@ -6,6 +6,12 @@ import Reveal from './Reveal.jsx'
 
 export default function Services({ onQuote }) {
   const [filter, setFilter] = useState('All')
+  const track = useRef(null)
+
+  const choose = (category) => {
+    setFilter(category)
+    track.current.scrollTo({ left: 0 })
+  }
   const visible = filter === 'All' ? tests : tests.filter((t) => t.category === filter)
 
   return (
@@ -15,7 +21,7 @@ export default function Services({ onQuote }) {
         <h2 className="mb-8 text-4xl font-bold md:text-6xl">Our Services</h2>
         <div role="group" aria-label="Filter tests" className="mb-10 flex flex-wrap gap-2">
           {categories.map((c) => (
-            <button key={c} type="button" aria-pressed={filter === c} onClick={() => setFilter(c)}
+            <button key={c} type="button" aria-pressed={filter === c} onClick={() => choose(c)}
               className={`relative rounded-full border border-line px-5 py-2 text-sm font-semibold transition-colors ${filter === c ? 'text-white' : 'hover:border-brand'}`}>
               {filter === c && <motion.span layoutId="pill" className="absolute inset-0 rounded-full bg-brand" />}
               <span className="relative">{c}</span>
@@ -24,17 +30,17 @@ export default function Services({ onQuote }) {
         </div>
       </Reveal>
 
-      <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div ref={track} layout layoutScroll className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {visible.map((t, i) => (
             <motion.article key={t.id} layout
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9 }}
-              viewport={{ once: true, amount: 0.15 }}
+              viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.6, delay: (i % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -10, transition: { duration: 0.3 } }}
-              className="group relative h-[420px] overflow-hidden rounded-3xl bg-deep text-white shadow-lg">
+              className="group relative h-[420px] w-[82%] shrink-0 snap-start sm:w-auto overflow-hidden rounded-3xl bg-deep text-white shadow-lg">
               <img src={`/images/${t.id}.jpg`} alt={t.alt} loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
               <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/60 via-40% to-transparent" />
@@ -50,6 +56,7 @@ export default function Services({ onQuote }) {
           ))}
         </AnimatePresence>
       </motion.div>
+      <p className="mt-1 text-sm font-semibold text-brand sm:hidden">Swipe to see more &rarr;</p>
       <p className="mt-6 text-sm text-muted">Photos show sites and materials in Nepal for illustration, not our laboratory.</p>
     </section>
   )
