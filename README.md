@@ -19,9 +19,12 @@ Open the address Vite prints (usually http://localhost:5173). The backend runs o
 
 The backend serves the site and the API on http://localhost:4000.
 
-## Quote requests
-Requests are saved to `backend/data/quotes.jsonl`. To also receive them by email,
-copy `backend/.env.example` to `backend/.env` and fill in the SMTP settings.
+## Database (PostgreSQL, required)
+1. Copy `backend/.env.example` to `backend/.env` and set `DATABASE_URL`.
+2. Run `npm run db:setup` once.
+3. Run `npm run dev`. View quote requests with `npm run db:list`.
 
-The data file and `.env` are not committed to Git. On hosting, keep `backend/data`
-on persistent storage and back it up.
+Back up the database regularly. `.env` is not committed to Git.
+
+## Email (optional)
+To also receive requests by email, fill in the SMTP settings in `backend/.env`.
