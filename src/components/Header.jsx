@@ -4,6 +4,7 @@ import { motion, useMotionValueEvent, useScroll } from 'motion/react'
 
 const links = [
   ['Our Services', '/#tests'],
+  ['Projects', '/#projects'],
   ['Process', '/#process'],
   ['About', '/#about'],
   ['Contact', '/#contact'],
