@@ -13,30 +13,40 @@ const fields = [
 
 export default function QuoteForm({ selected, setSelected }) {
   const [status, setStatus] = useState('')
+  const [sending, setSending] = useState(false)
 
   const toggle = (name) =>
     setSelected((list) =>
       list.includes(name) ? list.filter((n) => n !== name) : [...list, name],
     )
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
-    const data = new FormData(e.target)
-    if (!selected.length && !data.get('details').trim()) {
+    const form = e.target
+    const data = Object.fromEntries(new FormData(form))
+    if (!selected.length && !data.details.trim()) {
       setStatus('Please select a test or describe what you need.')
       return
     }
-    if (!company.email) {
-      setStatus('Online requests are not set up yet. Your request has not been sent.')
-      return
+    setSending(true)
+    setStatus('')
+    try {
+      const response = await fetch('/api/quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, tests: selected }),
+      })
+      const result = await response.json()
+      if (response.ok) {
+        form.reset()
+        setSelected([])
+      }
+      setStatus(result.message || result.error)
+    } catch {
+      setStatus(`Your request was not sent. Please call us on ${company.phone}.`)
+    } finally {
+      setSending(false)
     }
-    const body = [
-      ...fields.map((f) => `${f.label}: ${data.get(f.name)}`),
-      `Tests: ${selected.join(', ')}`,
-      `Details: ${data.get('details')}`,
-    ].join('\n')
-    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent('Quote request')}&body=${encodeURIComponent(body)}`
-    setStatus('Your email app should open. Press Send there to submit the request.')
   }
 
   return (
@@ -70,7 +80,9 @@ export default function QuoteForm({ selected, setSelected }) {
           Details
           <textarea name="details" rows="4" placeholder="Number of samples, timeline, other tests" className="field" />
         </label>
-        <button type="submit" className="btn">Send Request</button>
+        <button type="submit" disabled={sending} className="btn disabled:opacity-60">
+          {sending ? 'Sending...' : 'Send Request'}
+        </button>
         <p role="status" className="text-sm text-brand">{status}</p>
       </form>
       </Reveal>
