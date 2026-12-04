@@ -11,7 +11,7 @@ const link = 'transition-colors hover:text-sun'
 
 export default function Footer() {
   return (
-    <footer className="bg-deep pt-16 pb-24 text-sm text-white/75 sm:pb-10">
+    <footer className="border-t border-white/15 bg-deep pt-16 pb-24 text-sm text-white/75 sm:pb-10">
       <div className="wrap grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr]">
         <div>
           <img src="/images/logo.png" alt="" loading="lazy" className="h-20 w-20 rounded-full ring-1 ring-white/40" />

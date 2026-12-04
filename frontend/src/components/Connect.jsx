@@ -14,7 +14,7 @@ export default function Connect() {
       <div className="grid gap-6 md:grid-cols-3">
         {options.map(([title, text, action], i) => (
           <Reveal key={title} delay={i * 0.12} className="h-full">
-            <div className="flex h-full flex-col items-center rounded-3xl bg-brand p-8 text-center text-white">
+            <div className="flex h-full flex-col items-center rounded-3xl bg-deep p-8 text-center text-white">
               <h3 className="text-2xl font-bold">{title}</h3>
               <p className="mt-3 mb-6 flex-1 text-white/85">{text}</p>
               {action}
