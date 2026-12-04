@@ -62,7 +62,7 @@ export default function Hero() {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/quote" className="btn">Request a Quote</Link>
-          <a href="#tests" className="btn border border-white/50 bg-white/10 text-white backdrop-blur">Our Services</a>
+          <Link to="/services" className="btn border border-white/50 bg-white/10 text-white backdrop-blur">Our Services</Link>
         </div>
 
         <div className="mt-14 flex items-end gap-3">

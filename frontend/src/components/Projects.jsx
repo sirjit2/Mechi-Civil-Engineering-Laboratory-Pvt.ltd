@@ -52,15 +52,8 @@ export default function Projects() {
   }, [paused, busy, reduced, inView])
 
   return (
-    <section id="projects" className="bg-soft py-20 md:py-28">
+    <section id="projects" aria-label="Featured projects" className="bg-soft py-16 md:py-24">
       <div className="wrap">
-        <Reveal>
-          <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-brand">Around our region</p>
-          <h2 className="text-4xl font-bold md:text-6xl">Projects in Koshi Province</h2>
-          <p className="mt-4 mb-10 max-w-2xl text-muted">
-            Notable public infrastructure in the province, shown for reference. These are not listed as our own work.
-          </p>
-        </Reveal>
         <div className="mb-5 flex items-center justify-end gap-3">
           {!reduced && (
             <button type="button" onClick={() => setPaused((p) => !p)} className="rounded-full border border-brand px-4 py-2 text-xs font-semibold text-brand">

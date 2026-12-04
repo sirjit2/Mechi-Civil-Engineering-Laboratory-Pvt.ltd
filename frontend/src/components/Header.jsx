@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { navLinks } from '../data/nav.js'
 
@@ -35,9 +35,9 @@ export default function Header() {
         <div className="flex items-center gap-3 lg:gap-8">
           <nav className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col gap-4 bg-paper px-5 py-5 text-sm font-medium text-ink shadow-lg lg:static lg:flex lg:flex-row lg:gap-7 lg:bg-transparent lg:p-0 lg:text-inherit lg:shadow-none`}>
             {navLinks.map(([label, to]) => (
-              <Link key={to} to={to} onClick={close} className="relative after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-sun after:transition-all hover:after:w-full">
+              <NavLink key={to} to={to} end onClick={close} className={({ isActive }) => `relative after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:bg-sun after:transition-all ${isActive ? 'font-bold after:w-full' : 'after:w-0 hover:after:w-full'}`}>
                 {label}
-              </Link>
+              </NavLink>
             ))}
           </nav>
           <Link to="/quote" onClick={close} className="btn shrink-0 px-3 py-2 text-center text-xs max-[359px]:w-24 min-[360px]:whitespace-nowrap sm:px-4 sm:py-2.5 sm:text-sm">Request a Quote</Link>

@@ -17,10 +17,8 @@ export default function Services({ onQuote }) {
   const visible = filter === 'All' ? tests : tests.filter((t) => t.category === filter)
 
   return (
-    <section id="tests" className="wrap py-20 md:py-28">
+    <section id="tests" className="wrap py-16 md:py-24">
       <Reveal>
-        <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-brand">What we test</p>
-        <h2 className="mb-8 text-4xl font-bold md:text-6xl">Our Services</h2>
         <div role="group" aria-label="Filter tests" className="mb-10 flex flex-wrap gap-2">
           {categories.map((c) => (
             <button key={c} type="button" aria-pressed={filter === c} onClick={() => choose(c)}

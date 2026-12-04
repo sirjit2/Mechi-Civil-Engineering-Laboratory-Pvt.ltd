@@ -9,9 +9,8 @@ export default function Contact() {
   const isPhone = useIsPhone()
 
   return (
-    <section id="contact" className="wrap border-t border-line py-20 md:py-28">
+    <section id="contact" className="wrap py-16 md:py-24">
       <Reveal>
-        <h2 className="mb-4 text-4xl font-bold md:text-5xl">Contact us</h2>
         <p className="mb-10 flex flex-wrap gap-x-8 gap-y-2 text-lg">
           <a href={`tel:${company.phone}`} className="font-semibold text-brand">{company.phone}</a>
           <a href={`mailto:${company.email}`} className="break-all font-semibold text-brand">{company.email}</a>

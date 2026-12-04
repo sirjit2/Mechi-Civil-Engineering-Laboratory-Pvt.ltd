@@ -1,7 +1,7 @@
 export const navLinks = [
-  ['Our Services', '/#tests'],
-  ['Our Projects', '/#projects'],
-  ['Process', '/#process'],
-  ['About', '/#about'],
-  ['Contact', '/#contact'],
+  ['Home', '/'],
+  ['Our Services', '/services'],
+  ['Our Projects', '/projects'],
+  ['About', '/about'],
+  ['Contact', '/contact'],
 ]

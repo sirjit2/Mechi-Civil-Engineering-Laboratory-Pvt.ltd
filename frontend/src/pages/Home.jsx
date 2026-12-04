@@ -1,19 +1,19 @@
 import Hero from '../components/Hero.jsx'
-import Services from '../components/Services.jsx'
-import Process from '../components/Process.jsx'
-import Projects from '../components/Projects.jsx'
+import Highlights from '../components/Highlights.jsx'
 import About from '../components/About.jsx'
-import Contact from '../components/Contact.jsx'
+import Sectors from '../components/Sectors.jsx'
+import Process from '../components/Process.jsx'
+import CallToAction from '../components/CallToAction.jsx'
 
-export default function Home({ onQuote }) {
+export default function Home() {
   return (
     <>
       <Hero />
-      <Services onQuote={onQuote} />
-      <Projects />
+      <Highlights />
+      <About showLink />
       <Process />
-      <About />
-      <Contact />
+      <Sectors />
+      <CallToAction />
     </>
   )
 }
