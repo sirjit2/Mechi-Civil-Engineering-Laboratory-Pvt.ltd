@@ -11,7 +11,7 @@ export const tests = [
   test('slump', 'Concrete', 'Slump Test', 'Site check of fresh concrete workability and consistency.', 'Concrete works and bridge over a river in Nepal'),
   test('hammer', 'Concrete', 'Rebound Hammer Test', 'Non-destructive estimate of concrete surface hardness and strength.', 'Gorkha Palace under reconstruction'),
   test('utm', 'Steel', 'Steel Tensile Test', 'Yield strength, tensile strength and elongation of reinforcement bars.', 'Steel suspension bridge in Nepal'),
-  test('brick', 'Masonry', 'Brick Testing', 'Compressive strength and water absorption of bricks.', 'Workers carrying bricks in Kirtipur'),
+  test('brick', 'Masonry', 'Brick Testing', 'Compressive strength and water absorption of bricks.', 'Stacks of bricks beside a street in Swayambhunath, Kathmandu'),
 ]
 
 export const categories = ['All', 'Soil', 'Aggregate', 'Concrete', 'Steel', 'Masonry', 'Field']

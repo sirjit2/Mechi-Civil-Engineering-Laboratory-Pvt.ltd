@@ -15,6 +15,7 @@ export default function BranchCard({ branch: b }) {
         <h3 className="text-2xl font-bold">{b.town}</h3>
         <p className="text-muted">{b.address}</p>
         {b.phone && <a href={`tel:${b.phone}`} className="font-semibold">{b.phone}</a>}
+        {b.contact && <p className="text-muted">{b.contact}</p>}
         <a
           href={b.mapUrl ?? `https://www.google.com/maps/search/?api=1&query=${search(b.mapQuery)}`}
           target="_blank"

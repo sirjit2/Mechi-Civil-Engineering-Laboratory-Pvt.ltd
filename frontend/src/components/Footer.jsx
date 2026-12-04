@@ -4,6 +4,7 @@ import { credits } from '../data/credits.js'
 import { branches } from '../data/branches.js'
 import { categories } from '../data/tests.js'
 import { navLinks } from '../data/nav.js'
+import SocialLinks from './SocialLinks.jsx'
 
 const heading = 'font-display mb-4 text-lg font-bold text-sun'
 const link = 'transition-colors hover:text-sun'
@@ -16,6 +17,7 @@ export default function Footer() {
           <img src="/images/logo.png" alt="" loading="lazy" className="h-20 w-20 rounded-full ring-1 ring-white/40" />
           <p className="font-display mt-4 text-lg font-bold text-white">{company.name}</p>
           <p className="mt-2">Material testing and site investigation for buildings, roads, bridges and other civil works.</p>
+          <SocialLinks className="mt-5 text-white" />
         </div>
         <nav aria-label="Footer">
           <h2 className={heading}>Pages</h2>

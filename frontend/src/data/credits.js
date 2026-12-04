@@ -60,10 +60,10 @@ export const credits = {
     "title": "Suspension bridge in nepal-3033.jpg"
   },
   "brick": {
-    "url": "https://commons.wikimedia.org/wiki/File:Women_Bricklayers_-_Kirtipur_-_Outside_Kathmandu_-_Nepal_(13977835962).jpg",
-    "artist": "Adam Jones from Kelowna, BC, Canada",
-    "license": "CC BY-SA 2.0",
-    "title": "Women Bricklayers - Kirtipur - Outside Kathmandu - Nepal (13977835962).jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:2015-03-08_Stacks_of_bricks_in_Swayambhunath,Katmandu,Nepal_DSCF3932.jpg",
+    "artist": "松岡明芳",
+    "license": "CC BY-SA 4.0",
+    "title": "2015-03-08 Stacks of bricks in Swayambhunath,Katmandu,Nepal DSCF3932.jpg"
   },
   "hero-karnali": {
     "url": "https://commons.wikimedia.org/wiki/File:I_captured_this_photo_in_Nepal_to_describes_Karnali_Bridge.jpg",
