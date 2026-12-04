@@ -12,8 +12,8 @@ export default function Contact() {
   const isPhone = useIsPhone()
 
   return (
-    <section id="contact" className="wrap py-16 md:py-24">
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <section id="contact" className="wrap py-10 sm:py-16 md:py-24">
+      <div className="grid gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-7">
           <span className={label}>Phone No.</span>
           <a href={`tel:${company.phone}`}
@@ -28,17 +28,17 @@ export default function Contact() {
         </Reveal>
         <Reveal delay={0.15} className="border-t border-ink/15 pt-8 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
           <h2 className="text-2xl font-bold">Follow us on socials</h2>
-          <ul className="mt-3 divide-y divide-ink/15">
+          <ul className="mt-3 divide-ink/15 max-sm:grid max-sm:grid-cols-2 max-sm:gap-3 sm:divide-y">
             {networks.map((n) => (
               <li key={n.name}>
-                <a href={n.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 py-5">
-                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-deep text-white transition-colors group-hover:bg-sun group-hover:text-deep">
+                <a href={n.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 py-5 max-sm:flex-col max-sm:gap-2 max-sm:rounded-2xl max-sm:border max-sm:border-ink/15 max-sm:py-4">
+                  <span className="grid h-12 w-12 sm:h-14 sm:w-14 shrink-0 place-items-center rounded-full bg-deep text-white transition-colors group-hover:bg-sun group-hover:text-deep">
                     <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                       {n.icon}
                     </svg>
                   </span>
-                  <span className="text-2xl font-bold">{n.name}</span>
-                  <span aria-hidden="true" className="ml-auto text-2xl text-brand transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+                  <span className="text-base font-bold sm:text-2xl">{n.name}</span>
+                  <span aria-hidden="true" className="ml-auto text-2xl text-brand max-sm:hidden transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
                 </a>
               </li>
             ))}
@@ -47,7 +47,7 @@ export default function Contact() {
       </div>
 
       <Reveal>
-        <h2 className="mb-6 mt-14 text-3xl font-bold md:mt-20">Our Offices</h2>
+        <h2 className="mb-4 mt-10 text-2xl sm:mb-6 sm:mt-14 sm:text-3xl font-bold md:mt-20">Our Offices</h2>
       </Reveal>
       {isPhone ? (
         <BranchPicker />

@@ -11,11 +11,11 @@ export default function AreaExplorer() {
   const list = tests.filter((t) => t.category === area)
 
   return (
-    <section className="bg-soft py-20 md:py-28">
+    <section className="bg-soft py-12 sm:py-20 md:py-28">
       <div className="wrap">
         <Reveal>
           <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-brand">Our expertise</p>
-          <h2 className="mb-8 text-4xl font-bold md:text-5xl">Explore our testing areas</h2>
+          <h2 className="mb-6 text-3xl sm:mb-8 sm:text-4xl font-bold md:text-5xl">Explore our testing areas</h2>
         </Reveal>
         <div role="group" aria-label="Choose a testing area" className="mb-8 flex flex-wrap gap-2">
           {areas.map((a) => (
@@ -28,7 +28,7 @@ export default function AreaExplorer() {
         <AnimatePresence mode="wait">
           <motion.div key={area} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}
             className="grid overflow-hidden rounded-3xl bg-white shadow-lg shadow-deep/5 md:grid-cols-2">
-            <img src={`/images/${list[0].id}.jpg`} alt={list[0].alt} className="h-64 w-full object-cover md:h-full md:min-h-80 md:max-h-[420px]" />
+            <img src={`/images/${list[0].id}.jpg`} alt={list[0].alt} className="h-44 sm:h-64 w-full object-cover md:h-full md:min-h-80 md:max-h-[420px]" />
             <div className="flex flex-col justify-center p-6 md:p-10">
               <h3 className="text-3xl font-bold">{area}</h3>
               <ul className="mt-5 space-y-4">

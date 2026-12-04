@@ -13,10 +13,10 @@ export default function CompanyProfile() {
     ['Testing areas', categories.slice(1).join(', ')],
   ]
   return (
-    <section className="bg-soft py-20 md:py-28">
-      <div className="wrap grid items-center gap-12 md:grid-cols-[1fr_1.4fr]">
+    <section className="bg-soft py-12 sm:py-20 md:py-28">
+      <div className="wrap grid items-center gap-6 sm:gap-12 md:grid-cols-[1fr_1.4fr]">
         <Reveal>
-          <img src="/images/logo.png" alt={`${company.name} logo`} loading="lazy" className="mx-auto w-full max-w-xs" />
+          <img src="/images/logo.png" alt={`${company.name} logo`} loading="lazy" className="mx-auto w-36 sm:w-full sm:max-w-xs" />
         </Reveal>
         <Reveal delay={0.15}>
           <h2 className="mb-6 text-3xl font-bold md:text-4xl">Company profile</h2>

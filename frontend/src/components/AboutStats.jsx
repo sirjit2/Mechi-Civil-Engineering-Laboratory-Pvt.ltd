@@ -30,11 +30,11 @@ function Count({ value, still }) {
 
 export default function AboutStats() {
   return (
-    <section aria-label="Key figures" className="bg-deep py-14 text-white">
-      <ul className="wrap grid grid-cols-2 gap-5 lg:grid-cols-4">
+    <section aria-label="Key figures" className="bg-deep py-8 sm:py-14 text-white">
+      <ul className="wrap grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {stats.map((s, i) => (
           <li key={s.label}>
-            <Reveal delay={i * 0.1} className="flex h-full flex-col items-center rounded-3xl border border-white/10 bg-white/5 px-3 py-8 text-center">
+            <Reveal delay={i * 0.1} className="flex h-full flex-col items-center rounded-3xl border border-white/10 bg-white/5 px-3 py-5 sm:py-8 text-center">
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-9 w-9 text-sun" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                 <path d={s.icon} />
               </svg>
